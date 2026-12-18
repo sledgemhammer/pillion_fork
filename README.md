@@ -1,3 +1,7 @@
+> **[Yamaha Android Lab](yamaha-android/README.md)** · [Rider guide](yamaha-android/docs/RIDER.md) · [Engineering notes](yamaha-android/docs/ENGINEERING.md) · [Field report](yamaha-android/docs/UPSTREAM.md)
+>
+> Open **yamaha-android/** as a separate Android Studio project for SDL Wi-Fi mirroring and the handlebar pointer. The original Pillion project and documentation follow below.
+
 <p align="center">
   <img src="art/icon.png" alt="Pillion logo" width="150" height="150">
 </p>

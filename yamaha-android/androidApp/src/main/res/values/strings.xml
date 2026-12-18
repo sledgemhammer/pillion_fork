@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pillion Yamaha Lab</string>
+    <string name="handlebar_name">Pillion Yamaha Lab · Handlebar</string>
+    <string name="handlebar_description">During SDL mirroring, the handlebar can move the dash pointer and tap or long-press on your phone. The service uses window bounds and app labels to map gestures. No WiFi settings automation. Diagnostics include tap coordinates and labels for Pillion, Motorize and Flitsmeister.</string>
+</resources>
