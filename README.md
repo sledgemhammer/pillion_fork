@@ -1,4 +1,4 @@
-# Pillion Test · Yamaha Android fork
+# Pillion Test · Motorize Yamaha Android fork
 
 This is an independent Android fork of **[Pillion by the original Pillion authors](https://github.com/alexandrevega/pillion)**. Visit the original project for official releases, supported platforms and general setup. This fork documents experiments with Yamaha Wi-Fi mirroring and handlebar controls on a Samsung Galaxy S24 Ultra.
 
