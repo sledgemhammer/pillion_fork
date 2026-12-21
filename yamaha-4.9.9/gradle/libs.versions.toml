@@ -1,0 +1,40 @@
+[versions]
+# Single source of truth for the app's user-facing version — read by androidApp's versionName
+# and generated into composeApp's AppInfo actual (library modules have no BuildConfig).
+app-versionName = "0.3.0-alpha"
+agp = "9.5.3"
+android-compileSdk = "37"
+android-minSdk = "24"
+android-targetSdk = "36"
+androidx-activityCompose = "1.9.3"
+androidx-fragment = "1.8.5"
+compose-multiplatform = "1.10.3"
+kotlin = "2.3.20"
+coroutines = "1.9.0"
+libadb = "3.1.1"
+# Match the BouncyCastle variant/version libadb-android pulls transitively (bcprov-jdk15to18:1.81)
+# to avoid duplicate classes; we add bcpkix (cert builder) from the same line.
+bouncycastle = "1.81"
+conscrypt = "2.5.3"
+# SmartDeviceLink Android — SDL "Path B" (USB/AOA full-motion H.264). Same version sdlprobe proved.
+sdl = "5.8.0"
+# Code coverage for the shared Kotlin (commonTest).
+kover = "0.9.9"
+
+[libraries]
+androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "androidx-fragment" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+# In-app ADB client with Android 11+ wireless-debugging pairing (SPAKE2). Powers the dash bootstrap.
+libadb-android = { module = "com.github.MuntashirAkon:libadb-android", version.ref = "libadb" }
+bouncycastle-pkix = { module = "org.bouncycastle:bcpkix-jdk15to18", version.ref = "bouncycastle" }
+conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscrypt" }
+smartdevicelink-android = { module = "com.smartdevicelink:sdl_android", version.ref = "sdl" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidKmpLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pillion Test 4.9.9</string>
+    <string name="handlebar_name">Pillion Test 4.9.9 · Handlebar</string>
+    <string name="handlebar_description">During SDL mirroring, the handlebar can move the dash pointer and tap or long-press on your phone. The service uses window bounds and app labels to map gestures. Optional popup parking uses the Samsung Recents app icon and popup menu after confirmation, then confirmed window gestures at standstill. Diagnostics include tap coordinates and labels for Pillion, Motorize and Flitsmeister.</string>
+</resources>
