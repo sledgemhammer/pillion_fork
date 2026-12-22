@@ -2,7 +2,7 @@
 
 This is an independent Android fork of **[Pillion by the original Pillion authors](https://github.com/alexandrevega/pillion)**. Visit the original project for official releases, supported platforms and general setup. This fork documents experiments with Yamaha Wi-Fi mirroring and handlebar controls on a Samsung Galaxy S24 Ultra. 
 
-I only focus on motorize and took another approach on app projection with handlebar gesture. At this moment i can display a app on the yamaha screen and another on the phone. Its not a goal to lock the phone as i have my phone on my steer. My goals is flitsmeister on my phone navigation on the yamaha dash and being able to click with handlebar on buttons in the app.
+I only focus on motorize and took another approach on app projection with handlebar gesture. At this moment i can display a app on the yamaha screen and another on the phone. Its not a goal to lock the phone as i have my phone on my steer. My goals is flitsmeister on my phone and navigation on the yamaha dash and being able to click with handlebar on buttons in the app.
 At this moment :
 - Wifi connection is very stable if you connect the right order  (i still use myride link), I dont want to use the usb as it creates wear on the connectors.
 - i can mirror the whole phone screen and use handlebar joystick as a mouse
