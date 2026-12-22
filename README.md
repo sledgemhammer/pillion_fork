@@ -10,7 +10,7 @@ At this moment :
 Like TomTom on the dash and flitsmeister on my phone. It can be any app on you phone.
 To do : when mirroring one app have the handlebar joystick working inside the mirrored app.
 
-Note : in order to prevent myride link to open motorize you need to remove one permission in motorize (you will still be able to use it and dont loose installed maps) -  "nearby discovery"/"Appraten in de buurt" needs to be disabled. this way you can you both
+Note : in order to prevent myride link to open motorize you need to remove one permission in motorize (you will still be able to use it and dont loose installed maps) -  "nearby discovery"/"Appraten in de buurt" needs to be disabled. this way you can you both. i have no intention to create/to be able to turn screen of for my goal, its tricky due to strickt android 17 powersaving and i dont like adb to be on all the time.
 
 
 ## Pillion Test 4.9.9 · Android Studio project
