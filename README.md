@@ -1,62 +1,45 @@
-# Pillion Test · Motorize Yamaha Android fork
+# Pillion Test 4.9.9 · Yamaha Android fork
 
-This is an independent Android fork of **[Pillion by the original Pillion authors](https://github.com/alexandrevega/pillion)**. Visit the original project for official releases, supported platforms and general setup. This fork documents experiments with Yamaha Wi-Fi mirroring and handlebar controls on a Samsung Galaxy S24 Ultra. 
+**[Android Studio project](yamaha-4.9.9/)** · [Nederlandse handleiding en testresultaten](yamaha-4.9.9/PILLION-TEST.md) · [Original Pillion project](https://github.com/alexandrevega/pillion)
 
-I only focus on motorize and took another approach on app projection with handlebar gesture. At this moment i can display a app on the yamaha screen and another on the phone. Its not a goal to lock the phone as i have my phone on my steer. My goals is flitsmeister on my phone and navigation on the yamaha dash and being able to click with handlebar on buttons in the app.
-At this moment :
-- Wifi connection is very stable if you connect the right order  (i still use myride link), I dont want to use the usb as it creates wear on the connectors.
-- i can mirror the whole phone screen and use handlebar joystick as a mouse
-- i can use one app mirror where the app is autmatic moved mostly outside the screen and being mirrored. Next i can op within another app to display on the phone
-Like TomTom on the dash and flitsmeister on my phone. It can be any app on you phone.
-To do : when mirroring one app have the handlebar joystick working inside the mirrored app.
+I use a Yamaha Tracer 9 GT+ (2024) with a Samsung Galaxy S24 Ultra running Android 17 and One UI 9. My goal is to keep navigation on the Yamaha dash while using a different app on my handlebar-mounted phone. For example, I can put TomTom on the dash and keep Flitsmeister open on the phone.
 
-Note : in order to prevent myride link to open motorize you need to remove one permission in motorize (you will still be able to use it and dont loose installed maps) -  "nearby discovery"/"Appraten in de buurt" needs to be disabled. this way you can you both. i have no intention to create/to be able to turn screen of for my goal, its tricky due to strickt android 17 powersaving and i dont like adb to be on all the time.
+This independent fork focuses on Yamaha’s Motorize setup. I use Wi-Fi to avoid wear on the USB connectors. My phone stays awake during mirroring, so screen-off navigation is outside the scope of this project. Normal use requires no ADB connection.
 
+## What works on my setup
 
-## Pillion Test 4.9.9 · Android Studio project
+- **Entire screen** — The dash mirrors the phone, and the handlebar joystick works as a mouse. Notifications and other apps may appear on the dash.
+- **One app** — Pillion moves the selected app into a Samsung pop-up and parks it at the screen edge. Flitsmeister filled the Yamaha display while the phone stayed upright. You can open another app from Pillion’s launcher. In phone tests, Flitsmeister and Google Maps reached 2352 × 1323, while TomTom GO used a smaller window.
+- **Handlebar clicks in one-app mode** — Still experimental. Version 4.9.9 addresses a problem where pressing OK briefly hid the shared window and disabled the pointer. Pillion now remembers the pointer position, pauses input and checks the original window before clicking. It cancels the click if the window stays hidden for 1.2 seconds.
 
-**[Open the 4.9.9 source](https://github.com/sledgemhammer/pillion_fork/tree/android/yamaha-sdl-pointer/yamaha-4.9.9)** · [Nederlandse handleiding en testresultaten](https://github.com/sledgemhammer/pillion_fork/blob/android/yamaha-sdl-pointer/yamaha-4.9.9/PILLION-TEST.md)
+In a phone test with simulated joystick and visibility events, Flitsmeister accepted a click and the pointer moved again. Calculator returned to the foreground while Flitsmeister stayed parked at 2352 × 1323. **I still need to verify this fix with the physical joystick on the Yamaha.**
 
-Check out the `android/yamaha-sdl-pointer` branch, open **yamaha-4.9.9** in Android Studio and build the `androidApp` debug variant. The test app uses `app.pillion.sdltest45` (version code 24). Use the same signing key as your previous installation to update it in place.
+## Build 4.9.9
 
-### What changed in 4.9.9
+1. Download or clone the `main` branch.
+2. Open **`yamaha-4.9.9/`** in Android Studio. The project at the repository root contains the original Pillion source.
+3. Build the `androidApp` debug variant. On Windows, run `.\gradlew.bat :androidApp:assembleDebug` from that folder.
 
-Pressing OK on the handlebar can briefly hide the shared window. Pillion now remembers the pointer position, blocks input during the interruption and checks the original window again before sending a click. If the window stays hidden for 1.2 seconds, Pillion cancels the pending action.
+The test app uses `app.pillion.sdltest45` (version code 24). Use the same signing key to update an existing installation. This is a debug build with LeakCanary. Keep heap dumps private and review logs before sharing them.
 
-On a Galaxy S24 Ultra, Flitsmeister accepted a test click and the pointer moved again. Calculator returned to the foreground while Flitsmeister stayed parked at 2352 × 1323. The test used simulated joystick and visibility events. **Live verification of 4.9.9 on the Yamaha is still pending.**
+## Connect and test while parked
 
-## Earlier APK · Pillion Test 4.9
+On my bike, Wi-Fi has been stable when I connect in this order.
 
-**[Download the Android APK](https://github.com/sledgemhammer/pillion_fork/releases/download/yamaha-v4.9/Pillion-Test-4.9.apk)** · [Release notes](https://github.com/sledgemhammer/pillion_fork/releases/tag/yamaha-v4.9) · [Android Studio project](https://github.com/sledgemhammer/pillion_fork/tree/yamaha-v4.9/yamaha-4.9) · [Nederlandse handleiding](https://github.com/sledgemhammer/pillion_fork/blob/yamaha-v4.9/yamaha-4.9/PILLION-TEST.md)
+1. Connect the phone to the Yamaha over Bluetooth and let MyRide-Link start.
+2. Manually join the saved Yamaha Wi-Fi network. Retry if the first connection fails.
+3. Enable the Pillion Test Handlebar accessibility service in the same Android profile as Pillion. For joystick control, turn on **Enable handlebar input** and **Mouse pointer**.
+4. For **One app**, start with the selected app full-screen and the phone upright. Enable Samsung pop-up parking in Pillion, start mirroring and choose the app in Android’s sharing dialog. Confirm the app name when Pillion asks. For **Entire screen**, disable pop-up parking first.
+5. Long-press the Yamaha navigation control and select **Accept** on the bike.
+6. Once the pop-up is parked, use **Pillion’s app launcher** to open another app. Pressing **Home on the phone** can minimize the shared window and turn the dash black.
 
-4.9 is a diagnostic prerelease with LeakCanary. Review logs before sharing and keep heap dumps private. For development, open the **yamaha-4.9** folder on the [Yamaha branch](https://github.com/sledgemhammer/pillion_fork/tree/android/yamaha-sdl-pointer/yamaha-4.9) in Android Studio. The root project on main contains the upstream code.
+### If MyRide-Link opens Motorize automatically
 
-## Earlier field notes through 4.9
+On my Samsung, I disabled **Nearby devices** (**Apparaten in de buurt**) under **Settings → Apps → Motorize → Permissions**. That stopped MyRide-Link from launching Motorize automatically. I could still open Motorize manually, and my downloaded maps remained installed. Revoking this permission may affect device discovery.
 
-Field notes updated 19 December 2026. Observations come from the 4.x test series. These Samsung window checks used 4.8 on Android 17 / One UI 9.
+## Earlier releases and technical notes
 
-| Feature | Field result |
-| --- | --- |
-| SDL Wi-Fi mirroring | Full-screen sharing worked without ADB. Join the saved Yamaha network manually. Automatic Wi-Fi connection was unreliable and was removed in 4.9. |
-| Handlebar controls | Automatic PRESET_0 through PRESET_6 subscriptions, pointer movement and taps worked in full-screen tests with Motorize and Flitsmeister. Taps require the Handlebar accessibility service. |
-| Landscape | Automatic landscape during mirroring worked on the test phone. |
-| Single-app sharing | Some follow-up screens, including Flitsmeister report options, did not appear on the Yamaha. A previous build also froze during a sharing test. Full-screen sharing is the best-tested option. |
-| Phone locked | Ordinary screen sharing stops on lock. Independent screen-off navigation with working pointer controls remains unresolved without ADB. |
-
-### Earlier experiment · TomTom in a floating window
-
-The goal is to keep navigation on the Yamaha while another app has focus on the phone. On the Samsung, sliding the TomTom pop-up almost entirely off the right edge kept its drawing surface active and TomTom selected for sharing. Minimizing it to an icon stopped the activity and removed its drawing surface.
-
-**No Yamaha was connected for that check.** Next, verify whether the Yamaha continues to show the entire moving map and whether handlebar clicks reach TomTom without affecting the foreground app.
-
-## Connecting while parked
-
-1. Connect Yamaha Bluetooth and let MyRide-Link start.
-2. Join the saved Yamaha Wi-Fi network. Retry if the first connection fails.
-3. For single-app parking in 4.9.9, enable the Pillion Test Handlebar accessibility service in the same Android profile as the app. Turn on popup parking, handlebar input and the mouse pointer.
-4. Start mirroring, choose **One app** and confirm the selected app. For full-screen mirroring, turn off popup parking and choose **Entire screen**. Notifications and other apps may then appear on the dash.
-5. Long-press the Yamaha navigation control and select Accept on the bike.
-6. Once the pop-up is parked, use the built-in app launcher to switch apps. On the S24 Ultra, pressing Home on the phone can minimize the shared window and turn the dash black.
+The [4.9 APK](https://github.com/sledgemhammer/pillion_fork/releases/download/yamaha-v4.9/Pillion-Test-4.9.apk) belongs to the [earlier 4.9 prerelease](https://github.com/sledgemhammer/pillion_fork/releases/tag/yamaha-v4.9). For 4.9.9, use the build instructions above.
 
 For implementation details, see the [earlier engineering notes](https://github.com/sledgemhammer/pillion_fork/blob/android/yamaha-sdl-pointer/yamaha-android/docs/ENGINEERING.md) and [field report](https://github.com/sledgemhammer/pillion_fork/blob/android/yamaha-sdl-pointer/yamaha-android/docs/UPSTREAM.md).
 
